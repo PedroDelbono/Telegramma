@@ -2,7 +2,17 @@
 import { ref } from 'vue'
 import { company } from '../data/site'
 
-const form = ref({ name: '', email: '', subject: '', message: '' })
+const interests = ['TeleGramma-P', 'Ovos de Ephestia', 'Consultoria', 'Outro']
+
+const form = ref({
+  name: '',
+  phone: '',
+  email: '',
+  city: '',
+  interest: '',
+  message: '',
+  consent: false,
+})
 const notice = ref('')
 const noticeType = ref('info')
 
@@ -14,9 +24,20 @@ function submitForm() {
     return
   }
 
-  const subject = encodeURIComponent(form.value.subject || 'Contato pelo site')
+  const f = form.value
+  const subject = encodeURIComponent(`Contato pelo site - ${f.interest}`)
   const body = encodeURIComponent(
-    `Nome: ${form.value.name}\nE-mail: ${form.value.email}\n\n${form.value.message}`,
+    [
+      `Nome: ${f.name}`,
+      `Telefone/WhatsApp: ${f.phone}`,
+      `E-mail: ${f.email || '-'}`,
+      `Cidade/Estado: ${f.city}`,
+      `Interesse: ${f.interest}`,
+      '',
+      f.message || '',
+      '',
+      'Concordo que a Telegramma use meus dados para responder a este contato.',
+    ].join('\n'),
   )
 
   window.location.href = `mailto:${company.email}?subject=${subject}&body=${body}`
@@ -63,31 +84,58 @@ function submitForm() {
 
       <form class="contact-form" @submit.prevent="submitForm">
         <label>
-          Seu nome
+          Nome *
           <input v-model.trim="form.name" name="name" autocomplete="name" required />
         </label>
-        <label>
-          Seu e-mail
-          <input
-            v-model.trim="form.email"
-            type="email"
-            name="email"
-            autocomplete="email"
-            required
-          />
-        </label>
-        <label>
-          Assunto
-          <input v-model.trim="form.subject" name="subject" />
-        </label>
+        <div class="form-row">
+          <label>
+            Telefone/WhatsApp *
+            <input
+              v-model.trim="form.phone"
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+              placeholder="(00) 00000-0000"
+              required
+            />
+          </label>
+          <label>
+            E-mail
+            <input v-model.trim="form.email" type="email" name="email" autocomplete="email" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Cidade/Estado *
+            <input
+              v-model.trim="form.city"
+              name="city"
+              autocomplete="address-level2"
+              placeholder="Ex.: Botucatu/SP"
+              required
+            />
+          </label>
+          <label>
+            Interesse *
+            <select v-model="form.interest" name="interest" required>
+              <option value="" disabled>Selecione</option>
+              <option v-for="item in interests" :key="item" :value="item">{{ item }}</option>
+            </select>
+          </label>
+        </div>
         <label>
           Mensagem
-          <textarea v-model.trim="form.message" name="message" rows="5" required></textarea>
+          <textarea v-model.trim="form.message" name="message" rows="5"></textarea>
         </label>
+        <label class="form-consent">
+          <input v-model="form.consent" type="checkbox" name="consent" required />
+          <span>Concordo que a Telegramma use meus dados para responder a este contato.</span>
+        </label>
+        <p class="fine-print form-required-note">* Campos obrigatórios</p>
         <p v-if="notice" class="form-notice" :class="`notice-${noticeType}`" role="status">
           {{ notice }}
         </p>
-        <button class="button button-dark" type="submit">Preparar mensagem <span aria-hidden="true">→</span></button>
+        <button class="button button-dark" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
       </form>
     </div>
   </section>
