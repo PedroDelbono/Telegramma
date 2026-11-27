@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
+import AboutView from './views/AboutView.vue'
 import ProductsView from './views/ProductsView.vue'
 import TrichogrammaView from './views/TrichogrammaView.vue'
 import EphestiaView from './views/EphestiaView.vue'
@@ -10,6 +11,7 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
   routes: [
     { path: '/', name: 'home', component: HomeView },
+    { path: '/quem-somos', name: 'about', component: AboutView },
     { path: '/produtos', name: 'products', component: ProductsView },
     {
       path: '/produtos/trichogramma-pretiosum',
