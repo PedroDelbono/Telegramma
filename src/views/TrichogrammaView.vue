@@ -5,7 +5,7 @@ import { RouterLink } from 'vue-router'
 <template>
   <section class="detail-hero detail-hero-trichogramma">
     <div class="container detail-hero-content">
-      <RouterLink class="back-link" to="/produtos">← Todos os produtos</RouterLink>
+      <RouterLink class="back-link" to="/#produtos">← Todos os produtos</RouterLink>
       <p class="eyebrow eyebrow-light">Controle biológico de pragas agrícolas</p>
       <h1><em>TeleGramma-P (Trichogramma pretiosum)</em></h1>
       <p>

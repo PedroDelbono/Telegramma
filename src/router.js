@@ -1,18 +1,17 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
 import AboutView from './views/AboutView.vue'
-import ProductsView from './views/ProductsView.vue'
 import TrichogrammaView from './views/TrichogrammaView.vue'
 import EphestiaView from './views/EphestiaView.vue'
 import ContactView from './views/ContactView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to) => (to.hash ? { el: to.hash, behavior: 'smooth' } : { top: 0 }),
   routes: [
     { path: '/', name: 'home', component: HomeView },
     { path: '/quem-somos', name: 'about', component: AboutView },
-    { path: '/produtos', name: 'products', component: ProductsView },
+    { path: '/produtos', redirect: { path: '/', hash: '#produtos' } },
     {
       path: '/produtos/trichogramma-pretiosum',
       name: 'trichogramma',

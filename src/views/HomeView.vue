@@ -52,14 +52,13 @@ const reasons = [
     </div>
   </section>
 
-  <section class="section section-tinted">
+  <section id="produtos" class="section section-tinted">
     <div class="container">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Nossas soluções</p>
           <h2>Soluções biológicas para o seu manejo</h2>
         </div>
-        <RouterLink class="text-link" to="/produtos">Ver todos os produtos <span aria-hidden="true">→</span></RouterLink>
       </div>
 
       <div class="solution-grid">

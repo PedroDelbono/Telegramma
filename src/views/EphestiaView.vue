@@ -43,7 +43,7 @@ const audiences = [
   <section class="detail-hero detail-hero-ephestia">
     <div class="container detail-hero-split">
       <div class="detail-hero-content">
-        <RouterLink class="back-link" to="/produtos">← Todos os produtos</RouterLink>
+        <RouterLink class="back-link" to="/#produtos">← Todos os produtos</RouterLink>
         <p class="eyebrow eyebrow-light">Insumo para controle biológico</p>
         <h1>Ovos de <em>Ephestia kuehniella</em></h1>
         <p class="detail-hero-lead">

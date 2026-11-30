@@ -15,6 +15,13 @@ watch(
   },
 )
 
+// Se já estiver na seção de produtos, o roteador não navega de novo; rola manualmente.
+const scrollToProducts = () => {
+  if (route.path === '/' && route.hash === '#produtos') {
+    document.getElementById('produtos')?.scrollIntoView({ behavior: 'smooth' })
+  }
+}
+
 // Reaplica as animações de rolagem sempre que uma página nova é exibida.
 const onPageEnter = () => nextTick(() => setupReveal())
 onMounted(onPageEnter)
@@ -49,7 +56,7 @@ watch(() => route.path, onPageEnter, { flush: 'post' })
         <nav id="main-navigation" class="main-navigation" :class="{ 'is-open': menuOpen }">
           <RouterLink to="/">Início</RouterLink>
           <RouterLink to="/quem-somos">Quem somos</RouterLink>
-          <RouterLink to="/produtos">Produtos</RouterLink>
+          <RouterLink to="/#produtos" @click="scrollToProducts">Produtos</RouterLink>
           <RouterLink class="nav-contact" to="/contato">Contato</RouterLink>
         </nav>
       </div>
@@ -82,7 +89,7 @@ watch(() => route.path, onPageEnter, { flush: 'post' })
         <nav class="footer-links" aria-label="Rodapé">
           <RouterLink to="/">Início</RouterLink>
           <RouterLink to="/quem-somos">Quem somos</RouterLink>
-          <RouterLink to="/produtos">Produtos</RouterLink>
+          <RouterLink to="/#produtos" @click="scrollToProducts">Produtos</RouterLink>
           <RouterLink to="/contato">Contato</RouterLink>
         </nav>
 
