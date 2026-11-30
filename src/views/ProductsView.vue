@@ -1,5 +1,6 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { whatsappUrl } from '../data/site'
 </script>
 
 <template>
@@ -66,6 +67,19 @@ import { RouterLink } from 'vue-router'
         Aprimoramos continuamente os processos de produção de agentes biológicos, com atenção
         à eficiência operacional, ao controle de qualidade e à inovação tecnológica.
       </p>
+    </div>
+  </section>
+
+  <section class="contact-banner">
+    <div class="container contact-banner-content">
+      <div>
+        <h2>Quer saber mais ou pedir um orçamento?</h2>
+        <p>Fale com a nossa equipe e conte o que você precisa.</p>
+      </div>
+      <div class="hero-actions contact-banner-actions">
+        <a class="button button-light" :href="whatsappUrl" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <RouterLink class="text-link text-link-light" to="/contato">Enviar mensagem <span aria-hidden="true">→</span></RouterLink>
+      </div>
     </div>
   </section>
 </template>

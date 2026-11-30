@@ -1991,3 +1991,279 @@ h3 {
     gap: 42px;
   }
 }
+
+/* ---------- Página Ephestia ---------- */
+
+.detail-hero-split {
+  position: relative;
+  z-index: 1;
+}
+
+.detail-hero-lead {
+  max-width: 470px;
+  margin-bottom: 0;
+  color: #d3e2d6;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+
+
+.reading-layout-center {
+  align-items: center;
+}
+
+
+
+.application-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.application-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px 32px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e6ebe7;
+  border-radius: 10px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.application-card:hover {
+  border-color: #9db8a4;
+  transform: translateY(-4px);
+}
+
+.application-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  background: #e7efe4;
+  border-radius: 50%;
+}
+
+.application-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--green-dark);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.application-card h3 {
+  margin-bottom: 10px;
+  color: var(--green-dark);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.application-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.layout-lead {
+  max-width: 380px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.reference-note {
+  margin: 28px 0 22px;
+  padding: 6px 0 6px 18px;
+  border-left: 3px solid var(--green);
+}
+
+.reference-note .eyebrow {
+  margin-bottom: 8px;
+}
+
+.reference-note strong {
+  color: var(--green-dark);
+  font-size: 16px;
+}
+
+.audience-layout .fine-print {
+  margin: 20px 0 0;
+}
+
+.contact-banner-stacked .button {
+  margin-top: 28px;
+}
+
+@media (max-width: 1000px) {
+  .application-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .application-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 19px;
+  }
+}
+
+.contact-banner-actions {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    box-shadow: 0 6px 18px rgba(12, 52, 5, 0.28), 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 6px 18px rgba(12, 52, 5, 0.28), 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 6px 18px rgba(12, 52, 5, 0.28), 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada do topo de cada página */
+  .hero-copy > *,
+  .page-hero .container > *,
+  .detail-hero-content > *,
+  .about-hero-content > * {
+    animation: fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-copy > :nth-child(2),
+  .page-hero .container > :nth-child(2),
+  .detail-hero-content > :nth-child(2),
+  .about-hero-content > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .hero-copy > :nth-child(3),
+  .page-hero .container > :nth-child(3),
+  .detail-hero-content > :nth-child(3),
+  .about-hero-content > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .hero-copy > :nth-child(4),
+  .page-hero .container > :nth-child(4),
+  .detail-hero-content > :nth-child(4),
+  .about-hero-content > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  .hero-copy > :nth-child(n + 5),
+  .detail-hero-content > :nth-child(n + 5),
+  .about-hero-content > :nth-child(n + 5) {
+    animation-delay: 360ms;
+  }
+
+  .hero-illustration,
+  .detail-hero-art,
+  .ephestia-pattern {
+    animation: fade-in 1200ms ease 200ms both;
+  }
+
+  /* Ilustrações flutuando suavemente */
+  .ephestia-pattern span,
+  .visual-grain,
+  .visual-egg,
+  .detail-egg,
+  .hero-leaf,
+  .hero-dot {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .ephestia-pattern span:nth-child(2n),
+  .visual-grain:nth-child(2n),
+  .hero-leaf:nth-child(2n),
+  .hero-dot:nth-child(2n) {
+    animation-duration: 7.5s;
+    animation-delay: -2s;
+  }
+
+  .ephestia-pattern span:nth-child(3n),
+  .visual-grain:nth-child(3n),
+  .hero-leaf:nth-child(3n),
+  .hero-dot:nth-child(3n) {
+    animation-duration: 8.5s;
+    animation-delay: -4s;
+  }
+
+  /* Elementos que aparecem ao rolar a página (ver src/reveal.js) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 650ms ease var(--reveal-delay, 0ms),
+      transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+      border-color 180ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Cards continuam subindo no hover depois de aparecer */
+  .solution-card.reveal.is-visible:hover,
+  .application-card.reveal.is-visible:hover,
+  .about-value.reveal.is-visible:hover {
+    transform: translateY(-4px);
+    transition-delay: 0ms;
+  }
+
+  /* Botão do WhatsApp com pulso discreto */
+  .whatsapp-float {
+    animation: whatsapp-pulse 2.6s ease-out 1.5s infinite;
+  }
+}
