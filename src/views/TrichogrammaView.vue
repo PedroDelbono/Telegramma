@@ -17,22 +17,46 @@ const targets = [
   {
     crop: 'Tomate',
     pests: [
-      { name: 'Traça-do-tomateiro', species: 'Tuta absoluta', image: null },
-      { name: 'Broca-grande-do-tomate', species: 'Helicoverpa zea', image: null },
+      {
+        name: 'Traça-do-tomateiro',
+        species: 'Tuta absoluta',
+        image: 'assets/praga-tuta-absoluta.png',
+      },
+      {
+        name: 'Broca-grande-do-tomate',
+        species: 'Helicoverpa zea',
+        image: 'assets/praga-helicoverpa-zea-tomate.png',
+      },
     ],
   },
   {
     crop: 'Milho',
     pests: [
-      { name: 'Lagarta-do-cartucho-do-milho', species: 'Spodoptera frugiperda', image: null },
-      { name: 'Lagarta-da-espiga-do-milho', species: 'Helicoverpa zea', image: null },
+      {
+        name: 'Lagarta-do-cartucho-do-milho',
+        species: 'Spodoptera frugiperda',
+        image: 'assets/praga-spodoptera-frugiperda.png',
+      },
+      {
+        name: 'Lagarta-da-espiga-do-milho',
+        species: 'Helicoverpa zea',
+        image: 'assets/praga-helicoverpa-zea-milho.png',
+      },
     ],
   },
   {
     crop: 'Soja',
     pests: [
-      { name: 'Lagarta-da-soja', species: 'Anticarsia gemmatalis', image: null },
-      { name: 'Lagarta-falsa-medideira', species: 'Chrysodeixis includens', image: null },
+      {
+        name: 'Lagarta-da-soja',
+        species: 'Anticarsia gemmatalis',
+        image: 'assets/praga-anticarsia-gemmatalis.png',
+      },
+      {
+        name: 'Lagarta-falsa-medideira',
+        species: 'Chrysodeixis includens',
+        image: 'assets/praga-chrysodeixis-includens.png',
+      },
     ],
   },
 ]
